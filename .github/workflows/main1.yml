@@ -1,0 +1,29 @@
+name: Artifact Demo
+
+on: push
+
+jobs:
+  build:
+     runs-on: ubuntu-latest
+
+     steps:
+       -name: checkout
+        uses: actions/checkout@v4
+
+        -name: create file
+         run: | 
+           mkdir output
+           echo "Hello Github Actions" > output/app.txt
+        -name: upload artifact
+         uses: actions/upload-artifact@v4
+         with:
+            name: my-build
+            path: output/
+            
+
+
+
+
+
+         
+         
